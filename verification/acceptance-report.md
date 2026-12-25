@@ -33,7 +33,7 @@
 | File repo = `liushiyichun/personal-files` (private) | PASS | contents preserved (README.md) |
 | Old blog code backed up | PASS | `_backup-liushiyichun-20261225/` (outside repo) |
 | Old blog code cleaned, `.git`/history kept | PASS | re-initialized with AstroPaper |
-| New project committed | PENDING | commit + push |
+| New project committed | PASS | committed + pushed to `main` |
 
 ## External configuration (user action required)
 
@@ -48,8 +48,9 @@
 
 | Item | Status |
 |---|---|
-| GitHub Pages online | BLOCKED (needs push + Actions + Pages source switch) |
-| Cloudflare Worker deployed | BLOCKED |
+| GitHub Pages online | PASS (`https://liushiyichun.github.io/` live, all pages HTTP 200) |
+| Worker CI (install/typecheck/test on Ubuntu) | PASS |
+| Cloudflare Worker deployed | BLOCKED (needs Cloudflare token/account id) |
 | Worker `/health` returns 200 | BLOCKED |
 
 ## File operations (end-to-end)
@@ -91,7 +92,7 @@ Final Acceptance Report
 Environment:            [PASS]
 AstroPaper:             [PASS]
 Repository Cleanup:     [PASS]
-GitHub Pages:           [BLOCKED]
+GitHub Pages:           [PASS]
 Cloudflare Worker:      [BLOCKED]
 GitHub App:             [BLOCKED]
 File Upload:            [BLOCKED]
