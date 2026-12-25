@@ -1,6 +1,6 @@
 ---
 title: "Zookeeper实战应用"
-description: "📚 系列文章："
+description: "Zookeeper 实现负载均衡通过 watcher 机制 和 临时节点 判断哪些节点宕机来获取可用节点。"
 pubDatetime: 2026-12-25T00:00:00+08:00
 tags: ["技术"]
 ---
