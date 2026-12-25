@@ -48,7 +48,7 @@ export class GithubClient {
   constructor(cfg: GithubConfig) {
     this.cfg = cfg;
     this.baseUrl = (cfg.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
-    this.fetchImpl = cfg.fetch ?? fetch;
+    this.fetchImpl = (cfg.fetch ?? fetch).bind(globalThis);
   }
 
   /** Obtain (and cache) a short-lived installation access token. */
