@@ -1,3 +1,10 @@
+---
+title: "Zookeeper实战应用"
+description: "📚 系列文章："
+pubDatetime: 2026-12-25T00:00:00+08:00
+tags: ["技术"]
+---
+
 ## Zookeeper实战应用
 
 **📚 系列文章**：

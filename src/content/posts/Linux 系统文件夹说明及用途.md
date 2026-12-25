@@ -1,3 +1,10 @@
+---
+title: "Linux 系统文件夹说明及用途"
+description: "Linux 文件系统采用层次化的树形结构，遵循 Filesystem Hierarchy Standard (FHS) 标准。本文将详细介绍各个重要目录的用途及"
+pubDatetime: 2026-12-25T00:00:00+08:00
+tags: ["技术"]
+---
+
 # Linux 系统文件夹说明及用途
 
 ## 概述

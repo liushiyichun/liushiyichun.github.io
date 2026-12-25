@@ -1,3 +1,10 @@
+---
+title: "ProGuard 实施 Java 代码混淆"
+description: "混淆并不是把所有代码都变成乱码。Spring Boot 等框架极度依赖“反射（Reflection）”和“依赖注入”。如果把所有的类名都改了，框架在运行时就找不"
+pubDatetime: 2026-12-25T00:00:00+08:00
+tags: ["技术"]
+---
+
 # ProGuard 实施 Java 代码混淆
 
 ## 🛠️ 准备工作：了解混淆的核心原则

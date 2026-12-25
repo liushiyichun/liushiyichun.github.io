@@ -1,3 +1,10 @@
+---
+title: "Spring Bean生命周期"
+description: "Spring Bean的生命周期，大概分这么几个阶段："
+pubDatetime: 2026-12-25T00:00:00+08:00
+tags: ["技术"]
+---
+
 ### Spring Bean生命周期
 
 

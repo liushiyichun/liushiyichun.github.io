@@ -1,3 +1,10 @@
+---
+title: "Windows 环境下基于 Docker 部署与使用 Apache Kafka (KRaft) 操作文档"
+description: "本文档适用于在 Windows 10/11 系统环境下，通过 Docker Desktop 使用官方镜像 apache/kafka:4.3.1（KRaft 模式"
+pubDatetime: 2026-12-25T00:00:00+08:00
+tags: ["技术"]
+---
+
 # Windows 环境下基于 Docker 部署与使用 Apache Kafka (KRaft) 操作文档
 
 本文档适用于在 Windows 10/11 系统环境下，通过 Docker Desktop 使用官方镜像 `apache/kafka:4.3.1`（KRaft 模式，无 ZooKeeper 依赖）搭建 Kafka 实例，并进行日志监听与 Topic 管理的完整操作指南。

@@ -1,3 +1,10 @@
+---
+title: "1. Spring Security 中的权限注解"
+description: "Spring Security 中支持多种权限注解，首先我们需要通过 @EnableGlobalMethodSecurity 注解开启权限注解的使用，方式如下："
+pubDatetime: 2026-12-25T00:00:00+08:00
+tags: ["技术"]
+---
+
 ## 1. Spring Security 中的权限注解
 
 Spring Security 中支持多种权限注解，首先我们需要通过 `@EnableGlobalMethodSecurity` 注解开启权限注解的使用，方式如下：

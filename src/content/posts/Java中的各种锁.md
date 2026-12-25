@@ -1,3 +1,10 @@
+---
+title: "Java中的各种锁"
+description: "说到锁，我们自然而然会想到Synchronized、Lock、Reentrantlock、分布式锁等很多锁的类型。"
+pubDatetime: 2026-12-25T00:00:00+08:00
+tags: ["技术"]
+---
+
 ### Java中的各种锁
 
 

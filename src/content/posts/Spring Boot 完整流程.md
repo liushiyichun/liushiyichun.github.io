@@ -1,3 +1,10 @@
+---
+title: "Spring Boot 完整流程"
+description: "Spring Boot 启动后，会先创建 Spring 容器，然后加载配置、扫描类、自动装配、创建 Bean、完成依赖注入、执行初始化逻辑，最后启动 Web 服"
+pubDatetime: 2026-12-25T00:00:00+08:00
+tags: ["技术"]
+---
+
 # Spring Boot 完整流程
 
 Spring Boot 启动后，会先创建 Spring 容器，然后加载配置、扫描类、自动装配、创建 Bean、完成依赖注入、执行初始化逻辑，最后启动 Web 服务器，对外提供接口服务。
