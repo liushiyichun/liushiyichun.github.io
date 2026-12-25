@@ -66,6 +66,8 @@ jobs:
           WORKER_URL: https://personal-files-api.liushiyichun.workers.dev
         run: |
           set -euo pipefail
+          # Allow the freshly deployed version to propagate to the workers.dev edge.
+          sleep 8
           code=$(curl -s -o /dev/null -w '%{http_code}' "$WORKER_URL/health")
           [ "$code" = "200" ] || { echo "health check failed: $code"; exit 1; }
 

@@ -36,7 +36,7 @@ export function toHttpError(err: unknown): HttpError {
   }
 
   if (err instanceof Error) {
-    return new HttpError(500, "internal_error", `${err.message} ||| ${err.stack}`);
+    return new HttpError(500, "internal_error", err.message);
   }
 
   return new HttpError(500, "internal_error", "Unknown error");
