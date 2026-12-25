@@ -46,6 +46,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: worker
+          packageManager: npm
           secrets: |
             GITHUB_APP_ID
             GITHUB_INSTALLATION_ID
