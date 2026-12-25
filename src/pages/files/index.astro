@@ -1,0 +1,107 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Main from "@/components/Main.astro";
+import { WORKER_BASE_URL, isWorkerConfigured } from "@/config/worker";
+
+const configured = isWorkerConfigured();
+---
+
+<Layout
+  title="Files"
+  description="Public files available for download."
+>
+  <Header />
+  <Main pageTitle="Files" pageDesc="Public files available for download.">
+    <div id="files-root" class="border-border rounded-lg border p-4">
+      {
+        configured ? (
+          <p class="text-muted">Loading files…</p>
+        ) : (
+          <p class="text-muted">
+            The file backend is not configured yet. Update{" "}
+            <code class="text-accent">src/config/worker.ts</code> after deploying
+            the Worker.
+          </p>
+        )
+      }
+    </div>
+  </Main>
+  <Footer />
+</Layout>
+
+<script define:vars={{ WORKER_BASE_URL, configured }}>
+  function formatBytes(bytes) {
+    if (bytes < 1024) return `${bytes} B`;
+    const units = ["KiB", "MiB", "GiB", "TiB"];
+    let value = bytes;
+    let unit = "B";
+    for (const u of units) {
+      value /= 1024;
+      unit = u;
+      if (value < 1024) break;
+    }
+    return `${value.toFixed(value >= 100 ? 0 : value >= 10 ? 1 : 2)} ${unit}`;
+  }
+
+  function escapeHtml(value) {
+    return value
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  const root = document.getElementById("files-root");
+
+  function renderFiles(files) {
+    if (!root) return;
+    if (files.length === 0) {
+      root.innerHTML = `<p class="text-muted">No public files yet.</p>`;
+      return;
+    }
+    const rows = files
+      .map(
+        f => `
+        <tr class="border-border border-b">
+          <td class="py-2 pr-3">${escapeHtml(f.name)}</td>
+          <td class="py-2 pr-3 text-muted">${escapeHtml(f.category || "—")}</td>
+          <td class="py-2 pr-3 text-muted">${formatBytes(f.size)}</td>
+          <td class="py-2">
+            <a class="text-accent underline" href="${WORKER_BASE_URL}${escapeHtml(f.downloadUrl)}">Download</a>
+          </td>
+        </tr>`,
+      )
+      .join("");
+    root.innerHTML = `
+      <table class="w-full border-collapse text-sm">
+        <thead>
+          <tr class="text-muted text-left">
+            <th class="py-2 pr-3 font-medium">Name</th>
+            <th class="py-2 pr-3 font-medium">Category</th>
+            <th class="py-2 pr-3 font-medium">Size</th>
+            <th class="py-2 font-medium">Download</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+  }
+
+  function renderError(message) {
+    if (root) {
+      root.innerHTML = `<p class="text-muted">Failed to load files: ${escapeHtml(message)}</p>`;
+    }
+  }
+
+  if (configured) {
+    fetch(`${WORKER_BASE_URL}/api/public/files`)
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(data => renderFiles(data.files))
+      .catch(err => renderError(err.message));
+  }
+</script>

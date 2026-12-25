@@ -1,0 +1,10 @@
+{
+  "name": "personal-files-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-01-01",
+  "vars": {
+    "GITHUB_OWNER": "liushiyichun",
+    "GITHUB_REPO": "personal-files",
+    "MAX_FILE_SIZE": "5242880"
+  }
+}

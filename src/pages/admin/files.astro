@@ -1,0 +1,394 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Main from "@/components/Main.astro";
+import { WORKER_BASE_URL, isWorkerConfigured } from "@/config/worker";
+
+const configured = isWorkerConfigured();
+---
+
+<Layout
+  title="File Management"
+  description="Manage shared and private files."
+>
+  <Header />
+  <Main
+    pageTitle="File Management"
+    pageDesc="Upload, list, download and delete files."
+  >
+    <div id="admin-root" class="space-y-6">
+      {
+        !configured && (
+          <div class="border-border rounded-lg border p-4">
+            <p class="text-muted">
+              The file backend is not configured yet. Update{" "}
+              <code class="text-accent">src/config/worker.ts</code> after
+              deploying the Worker.
+            </p>
+          </div>
+        )
+      }
+
+      <section id="auth-panel" class="border-border rounded-lg border p-4">
+        <h2 class="mb-2 text-lg font-semibold">Authenticate</h2>
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            id="token-input"
+            type="password"
+            autocomplete="off"
+            placeholder="Admin API token"
+            class="border-border bg-background focus:border-accent w-full max-w-sm rounded border px-3 py-2 outline-none"
+          />
+          <button
+            id="auth-btn"
+            class="bg-accent text-accent-foreground rounded px-4 py-2 font-medium"
+          >
+            Verify
+          </button>
+          <span id="auth-status" class="text-muted text-sm"></span>
+        </div>
+        <p class="text-muted mt-2 text-xs">
+          The token is kept only in this page's memory and is never saved.
+        </p>
+      </section>
+
+      <section id="manage-panel" class="space-y-6" hidden>
+        <div class="border-border rounded-lg border p-4">
+          <h2 class="mb-2 text-lg font-semibold">Upload</h2>
+          <div
+            id="drop-zone"
+            class="border-border hover:border-accent flex flex-col items-center justify-center rounded border border-dashed p-6 text-center"
+          >
+            <p class="text-muted text-sm">
+              Drop a file here or{" "}
+              <label class="text-accent cursor-pointer underline">
+                browse
+                <input id="file-input" type="file" class="hidden" />
+              </label>
+            </p>
+            <p id="selected-file" class="text-foreground/70 mt-1 text-xs"></p>
+          </div>
+          <div class="mt-3 flex flex-wrap items-end gap-3">
+            <label class="text-sm">
+              <span class="text-muted block">Visibility</span>
+              <select
+                id="visibility-select"
+                class="border-border bg-background mt-1 rounded border px-2 py-1.5"
+              >
+                <option value="shared">shared</option>
+                <option value="private">private</option>
+              </select>
+            </label>
+            <label class="text-sm">
+              <span class="text-muted block">Category</span>
+              <select
+                id="category-select"
+                class="border-border bg-background mt-1 rounded border px-2 py-1.5"
+              ></select>
+            </label>
+            <label class="text-muted flex items-center gap-2 pb-1.5 text-sm">
+              <input id="overwrite-input" type="checkbox" />
+              Overwrite existing file
+            </label>
+            <button
+              id="upload-btn"
+              class="bg-accent text-accent-foreground rounded px-4 py-2 font-medium disabled:opacity-50"
+            >
+              Upload
+            </button>
+          </div>
+          <p id="upload-status" class="text-muted mt-2 text-sm"></p>
+        </div>
+
+        <div class="border-border rounded-lg border p-4">
+          <div class="mb-2 flex items-center justify-between">
+            <h2 class="text-lg font-semibold">Files</h2>
+            <button id="refresh-btn" class="text-accent underline">
+              Refresh
+            </button>
+          </div>
+          <div id="admin-files-root" class="text-muted text-sm">
+            Loading…
+          </div>
+        </div>
+      </section>
+    </div>
+  </Main>
+  <Footer />
+</Layout>
+
+<script define:vars={{ WORKER_BASE_URL, configured }}>
+  const CATEGORIES = {
+    shared: ["documents", "java", "python", "packages"],
+    private: ["documents", "backups"],
+  };
+
+  let token = null;
+  let pickedFile = null;
+
+  function authHeaders() {
+    return token ? { Authorization: "Bearer " + token } : {};
+  }
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return `${bytes} B`;
+    const units = ["KiB", "MiB", "GiB", "TiB"];
+    let value = bytes;
+    let unit = "B";
+    for (const u of units) {
+      value /= 1024;
+      unit = u;
+      if (value < 1024) break;
+    }
+    return `${value.toFixed(value >= 100 ? 0 : value >= 10 ? 1 : 2)} ${unit}`;
+  }
+
+  function escapeHtml(value) {
+    return value
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  const $ = id => document.getElementById(id);
+
+  const authPanel = $("auth-panel");
+  const managePanel = $("manage-panel");
+  const authStatus = $("auth-status");
+  const uploadStatus = $("upload-status");
+  const filesRoot = $("admin-files-root");
+  const visibilitySelect = $("visibility-select");
+  const categorySelect = $("category-select");
+  const fileInput = $("file-input");
+  const selectedFile = $("selected-file");
+  const overwriteInput = $("overwrite-input");
+  const dropZone = $("drop-zone");
+
+  function populateCategories() {
+    const visibility = visibilitySelect.value;
+    categorySelect.innerHTML = "";
+    for (const category of CATEGORIES[visibility] ?? []) {
+      const option = document.createElement("option");
+      option.value = category;
+      option.textContent = category;
+      categorySelect.appendChild(option);
+    }
+  }
+  visibilitySelect.addEventListener("change", populateCategories);
+  populateCategories();
+
+  function renderFiles(files) {
+    if (files.length === 0) {
+      filesRoot.innerHTML = "<p>No files yet.</p>";
+      return;
+    }
+    const rows = files
+      .map(
+        f => `
+        <tr class="border-border border-b">
+          <td class="py-2 pr-3">${escapeHtml(f.name)}</td>
+          <td class="py-2 pr-3 text-muted">${escapeHtml(f.category || "—")}</td>
+          <td class="py-2 pr-3 text-muted">${escapeHtml(f.visibility)}</td>
+          <td class="py-2 pr-3 text-muted">${formatBytes(f.size)}</td>
+          <td class="py-2 pr-2">
+            <button class="text-accent underline" data-download="${escapeHtml(f.path)}">Download</button>
+          </td>
+          <td class="py-2">
+            <button class="text-accent underline" data-delete="${escapeHtml(f.path)}">Delete</button>
+          </td>
+        </tr>`,
+      )
+      .join("");
+    filesRoot.innerHTML = `
+      <table class="w-full border-collapse text-sm">
+        <thead>
+          <tr class="text-muted text-left">
+            <th class="py-2 pr-3 font-medium">Name</th>
+            <th class="py-2 pr-3 font-medium">Category</th>
+            <th class="py-2 pr-3 font-medium">Visibility</th>
+            <th class="py-2 pr-3 font-medium">Size</th>
+            <th class="py-2 pr-2 font-medium">Download</th>
+            <th class="py-2 font-medium">Delete</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+
+    filesRoot.querySelectorAll("[data-download]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const path = btn.dataset.download;
+        const name = path ? path.split("/").pop() : "download";
+        downloadFile(path, name);
+      });
+    });
+    filesRoot.querySelectorAll("[data-delete]").forEach(btn => {
+      btn.addEventListener("click", () => deleteFile(btn.dataset.delete));
+    });
+  }
+
+  async function loadFiles() {
+    filesRoot.textContent = "Loading…";
+    try {
+      const res = await fetch(`${WORKER_BASE_URL}/api/admin/files`, {
+        headers: authHeaders(),
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body.message ?? `HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      renderFiles(data.files);
+    } catch (err) {
+      filesRoot.textContent = `Failed to load files: ${err.message}`;
+    }
+  }
+
+  async function downloadFile(path, name) {
+    try {
+      const res = await fetch(
+        `${WORKER_BASE_URL}/api/admin/download?path=${encodeURIComponent(path)}`,
+        { headers: authHeaders() },
+      );
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      uploadStatus.textContent = `Download failed: ${err.message}`;
+    }
+  }
+
+  async function deleteFile(path) {
+    if (!window.confirm(`Delete ${path}?`)) return;
+    try {
+      const res = await fetch(
+        `${WORKER_BASE_URL}/api/admin/files?path=${encodeURIComponent(path)}`,
+        { method: "DELETE", headers: authHeaders() },
+      );
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body.message ?? `HTTP ${res.status}`);
+      }
+      await loadFiles();
+    } catch (err) {
+      uploadStatus.textContent = `Delete failed: ${err.message}`;
+    }
+  }
+
+  function readFileAsBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result);
+        const idx = result.indexOf(",");
+        resolve(idx === -1 ? result : result.slice(idx + 1));
+      };
+      reader.onerror = () => reject(reader.error ?? new Error("read failed"));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function uploadFile(file) {
+    const visibility = visibilitySelect.value;
+    const category = categorySelect.value;
+    const path = `${visibility}/${category}/${file.name}`;
+    uploadStatus.textContent = `Uploading ${file.name}…`;
+
+    try {
+      const contentBase64 = await readFileAsBase64(file);
+      const res = await fetch(`${WORKER_BASE_URL}/api/admin/upload`, {
+        method: "POST",
+        headers: { ...authHeaders(), "Content-Type": "application/json" },
+        body: JSON.stringify({
+          path,
+          contentBase64,
+          overwrite: overwriteInput.checked,
+        }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(body.message ?? `HTTP ${res.status}`);
+      }
+      uploadStatus.textContent = `Uploaded ${file.name}`;
+      await loadFiles();
+    } catch (err) {
+      uploadStatus.textContent = `Upload failed: ${err.message}`;
+    }
+  }
+
+  function onFilesPicked(files) {
+    const file = files && files[0];
+    if (!file) return;
+    selectedFile.textContent = `${file.name} (${formatBytes(file.size)})`;
+    pickedFile = file;
+  }
+
+  fileInput.addEventListener("change", () => onFilesPicked(fileInput.files));
+
+  dropZone.addEventListener("dragover", e => {
+    e.preventDefault();
+    dropZone.classList.add("border-accent");
+  });
+  dropZone.addEventListener("dragleave", () => {
+    dropZone.classList.remove("border-accent");
+  });
+  dropZone.addEventListener("drop", e => {
+    e.preventDefault();
+    dropZone.classList.remove("border-accent");
+    onFilesPicked(e.dataTransfer ? e.dataTransfer.files : null);
+  });
+
+  $("upload-btn").addEventListener("click", () => {
+    if (!pickedFile) {
+      uploadStatus.textContent = "Choose a file first.";
+      return;
+    }
+    uploadFile(pickedFile);
+  });
+
+  $("refresh-btn").addEventListener("click", loadFiles);
+
+  $("auth-btn").addEventListener("click", async () => {
+    token = $("token-input").value.trim();
+    if (!token) {
+      authStatus.textContent = "Enter a token.";
+      return;
+    }
+    authStatus.textContent = "Verifying…";
+    try {
+      const res = await fetch(`${WORKER_BASE_URL}/api/admin/files`, {
+        headers: authHeaders(),
+      });
+      if (res.status === 401) {
+        token = null;
+        authStatus.textContent = "Invalid token.";
+        return;
+      }
+      if (!res.ok) {
+        authStatus.textContent = `Error: HTTP ${res.status}`;
+        token = null;
+        return;
+      }
+      authStatus.textContent = "Authenticated.";
+      authPanel.hidden = true;
+      managePanel.hidden = false;
+      await loadFiles();
+    } catch (err) {
+      authStatus.textContent = `Error: ${err.message}`;
+      token = null;
+    }
+  });
+
+  if (!configured) {
+    authPanel.hidden = true;
+  }
+</script>

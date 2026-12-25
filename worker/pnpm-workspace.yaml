@@ -1,0 +1,5 @@
+# pnpm >= 10.5 requires a `packages` key; allow the esbuild build script that
+# Vitest depends on so `pnpm install` succeeds in CI and on Windows.
+packages: ["."]
+allowBuilds:
+  esbuild: true
