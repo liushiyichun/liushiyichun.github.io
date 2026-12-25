@@ -41,9 +41,9 @@ Save the token in a password manager. Do not paste it into chat.
 Follow [github-app-setup.md](github-app-setup.md) and
 [cloudflare-setup.md](cloudflare-setup.md). You will collect:
 
-- `GITHUB_APP_ID`
-- `GITHUB_INSTALLATION_ID`
-- `GITHUB_APP_PRIVATE_KEY`
+- `GITH_APP_ID`
+- `GITH_INSTALLATION_ID`
+- `GITH_APP_PRIVATE_KEY`
 - `CLOUDFLARE_API_TOKEN`
 - `CLOUDFLARE_ACCOUNT_ID`
 - `ADMIN_API_TOKEN`
@@ -88,7 +88,7 @@ Two workflows run:
 ## 7. Verify the Worker
 
 ```powershell
-curl -s https://personal-files-api.<subdomain>.workers.dev/health
+curl -s https://personal-files-api.liushiyichun.workers.dev/health
 ```
 
 Expected: `{"status":"ok"}`.

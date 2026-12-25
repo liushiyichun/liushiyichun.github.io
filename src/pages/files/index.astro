@@ -9,20 +9,19 @@ const configured = isWorkerConfigured();
 ---
 
 <Layout
-  title="Files"
-  description="Public files available for download."
+  title="文件"
+  description="可公开下载的文件。"
 >
   <Header />
-  <Main pageTitle="Files" pageDesc="Public files available for download.">
+  <Main pageTitle="文件" pageDesc="可公开下载的文件。">
     <div id="files-root" class="border-border rounded-lg border p-4">
       {
         configured ? (
-          <p class="text-muted">Loading files…</p>
+          <p class="text-muted">正在加载文件…</p>
         ) : (
           <p class="text-muted">
-            The file backend is not configured yet. Update{" "}
-            <code class="text-accent">src/config/worker.ts</code> after deploying
-            the Worker.
+            文件后端尚未配置。部署 Worker 后请更新{" "}
+            <code class="text-accent">src/config/worker.ts</code>。
           </p>
         )
       }
@@ -59,7 +58,7 @@ const configured = isWorkerConfigured();
   function renderFiles(files) {
     if (!root) return;
     if (files.length === 0) {
-      root.innerHTML = `<p class="text-muted">No public files yet.</p>`;
+      root.innerHTML = `<p class="text-muted">暂无公开文件。</p>`;
       return;
     }
     const rows = files
@@ -70,7 +69,7 @@ const configured = isWorkerConfigured();
           <td class="py-2 pr-3 text-muted">${escapeHtml(f.category || "—")}</td>
           <td class="py-2 pr-3 text-muted">${formatBytes(f.size)}</td>
           <td class="py-2">
-            <a class="text-accent underline" href="${WORKER_BASE_URL}${escapeHtml(f.downloadUrl)}">Download</a>
+            <a class="text-accent underline" href="${WORKER_BASE_URL}${escapeHtml(f.downloadUrl)}">下载</a>
           </td>
         </tr>`,
       )
@@ -79,10 +78,10 @@ const configured = isWorkerConfigured();
       <table class="w-full border-collapse text-sm">
         <thead>
           <tr class="text-muted text-left">
-            <th class="py-2 pr-3 font-medium">Name</th>
-            <th class="py-2 pr-3 font-medium">Category</th>
-            <th class="py-2 pr-3 font-medium">Size</th>
-            <th class="py-2 font-medium">Download</th>
+            <th class="py-2 pr-3 font-medium">文件名</th>
+            <th class="py-2 pr-3 font-medium">分类</th>
+            <th class="py-2 pr-3 font-medium">大小</th>
+            <th class="py-2 font-medium">下载</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
@@ -91,7 +90,7 @@ const configured = isWorkerConfigured();
 
   function renderError(message) {
     if (root) {
-      root.innerHTML = `<p class="text-muted">Failed to load files: ${escapeHtml(message)}</p>`;
+      root.innerHTML = `<p class="text-muted">加载文件失败：${escapeHtml(message)}</p>`;
     }
   }
 

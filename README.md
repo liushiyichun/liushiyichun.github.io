@@ -76,6 +76,7 @@ Full steps: [docs/deployment.md](docs/deployment.md).
 
 ## Documentation
 
+- [使用说明（博客与文件）](docs/usage.md)
 - [Architecture](docs/architecture.md)
 - [Deployment](docs/deployment.md)
 - [GitHub Pages](docs/github-pages.md)

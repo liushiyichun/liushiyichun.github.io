@@ -59,3 +59,31 @@ jobs:
           GITHUB_INSTALLATION_ID: ${{ secrets.GITH_INSTALLATION_ID }}
           GITHUB_APP_PRIVATE_KEY: ${{ secrets.GITH_APP_PRIVATE_KEY }}
           ADMIN_API_TOKEN: ${{ secrets.ADMIN_API_TOKEN }}
+
+      - name: Smoke test Worker
+        env:
+          ADMIN_API_TOKEN: ${{ secrets.ADMIN_API_TOKEN }}
+          WORKER_URL: https://personal-files-api.liushiyichun.workers.dev
+        run: |
+          set -euo pipefail
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$WORKER_URL/health")
+          [ "$code" = "200" ] || { echo "health check failed: $code"; exit 1; }
+
+          CONTENT="personal-site-ci-test-$(date +%s)"
+          B64=$(printf '%s' "$CONTENT" | base64 -w0)
+          upload=$(curl -s -X POST "$WORKER_URL/api/admin/upload" \
+            -H "Authorization: Bearer $ADMIN_API_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"path\":\"shared/documents/__ci-test.txt\",\"contentBase64\":\"$B64\",\"overwrite\":true}")
+          echo "$upload"
+          echo "$upload" | grep -q '"ok":true' || { echo "upload failed"; exit 1; }
+
+          dl=$(curl -s "$WORKER_URL/api/public/download?path=shared%2Fdocuments%2F__ci-test.txt")
+          [ "$dl" = "$CONTENT" ] || { echo "download mismatch"; exit 1; }
+
+          del=$(curl -s -X DELETE "$WORKER_URL/api/admin/files?path=shared%2Fdocuments%2F__ci-test.txt" \
+            -H "Authorization: Bearer $ADMIN_API_TOKEN")
+          echo "$del"
+          echo "$del" | grep -q '"ok":true' || { echo "delete failed"; exit 1; }
+
+          echo "Worker smoke test passed (health/upload/download/delete)"

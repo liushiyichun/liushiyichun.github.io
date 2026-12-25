@@ -21,7 +21,7 @@ permission. Re-check the token scope and `CLOUDFLARE_ACCOUNT_ID`.
 
 The GitHub App credentials are wrong. Check:
 
-- `GITHUB_APP_ID` / `GITHUB_INSTALLATION_ID` are numeric strings.
+- `GITH_APP_ID` / `GITH_INSTALLATION_ID` are numeric strings.
 - The private key is the full PEM and is stored in the **blog** repo secrets.
 - The App is installed on `personal-files` with **Contents: Read and write**.
 

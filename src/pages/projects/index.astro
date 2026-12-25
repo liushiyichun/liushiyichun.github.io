@@ -7,21 +7,20 @@ import { projects } from "@/data/projects";
 ---
 
 <Layout
-  title="Projects"
-  description="A selection of things I have built."
+  title="项目"
+  description="我做过的一些项目。"
 >
   <Header />
   <Main
-    pageTitle="Projects"
-    pageDesc="A selection of things I have built."
+    pageTitle="项目"
+    pageDesc="我做过的一些项目。"
   >
     {
       projects.length === 0 ? (
         <div class="border-border rounded-lg border p-6">
           <p class="text-muted">
-            No projects listed yet. Add entries to{" "}
-            <code class="text-accent">src/data/projects.ts</code> and rebuild the
-            site.
+            暂无项目。请在{" "}
+            <code class="text-accent">src/data/projects.ts</code> 中添加条目后重新构建。
           </p>
         </div>
       ) : (
@@ -52,7 +51,7 @@ import { projects } from "@/data/projects";
                     rel="noopener"
                     class="text-accent underline"
                   >
-                    Visit
+                    访问
                   </a>
                 )}
                 {project.repository && (
@@ -62,7 +61,7 @@ import { projects } from "@/data/projects";
                     rel="noopener"
                     class="text-accent underline"
                   >
-                    Source
+                    源码
                   </a>
                 )}
               </div>

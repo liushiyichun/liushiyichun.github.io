@@ -34,18 +34,23 @@ In the **blog** repository:
 After the first successful `Deploy Worker` run, the Worker is available at:
 
 ```
-https://personal-files-api.<your-subdomain>.workers.dev
+https://personal-files-api.liushiyichun.workers.dev
 ```
-
-The `<your-subdomain>` is the `workers.dev` subdomain of your account (shown in
-the Workers dashboard).
 
 Update `src/config/worker.ts` → `WORKER_BASE_URL` to this URL and push; the blog
 rebuilds and the file pages point at the Worker.
 
+> **Note (China mainland):** `*.workers.dev` is often unreachable on a direct
+> connection. If the file pages fail to load, use a proxy/VPN, or bind a custom
+> domain to the Worker.
+
 ## Deploy mechanism
 
 The workflow calls `wrangler-action@v4` with `workingDirectory: worker` and the
-`secrets` input. It runs `wrangler secret put` for each secret name
+`secrets` input. It runs `wrangler secret put` for each **Worker** secret name
 (`GITHUB_APP_ID`, `GITHUB_INSTALLATION_ID`, `GITHUB_APP_PRIVATE_KEY`,
 `ADMIN_API_TOKEN`) using the values from the step's `env`, then `wrangler deploy`.
+
+The GitHub Actions secret names use the `GITH_` prefix (GitHub reserves the
+`GITHUB_` prefix): `GITH_APP_ID`, `GITH_INSTALLATION_ID`, `GITH_APP_PRIVATE_KEY`.
+The workflow maps those to the Worker secret names above.

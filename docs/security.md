@@ -2,7 +2,7 @@
 
 ## Secrets and keys
 
-- **GitHub App private key** (`GITHUB_APP_PRIVATE_KEY`): stored only as a GitHub
+- **GitHub App private key** (`GITH_APP_PRIVATE_KEY`): stored only as a GitHub
   Actions secret and a Cloudflare Worker secret. Never committed, never in
   front-end code.
 - **Admin API token** (`ADMIN_API_TOKEN`): same. The admin page keeps it in

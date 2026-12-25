@@ -3,12 +3,12 @@ import { defineAstroPaperConfig } from "./src/types/config";
 export default defineAstroPaperConfig({
   site: {
     url: "https://liushiyichun.github.io/",
-    title: "Lucas",
-    description: "Personal blog, projects and file downloads.",
+    title: "Lucas 的个人网站",
+    description: "个人博客、项目展示与文件下载。",
     author: "Lucas",
     profile: "https://github.com/liushiyichun",
     ogImage: "default-og.jpg",
-    lang: "en",
+    lang: "zh",
     timezone: "Asia/Shanghai",
     dir: "ltr",
   },

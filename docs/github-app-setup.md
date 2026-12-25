@@ -19,9 +19,9 @@ repository without a personal access token.
 
 On the App's **General** page:
 
-- **App ID** → this is `GITHUB_APP_ID`.
+- **App ID** → this is `GITH_APP_ID`.
 - Scroll to **Private keys** → **Generate a private key**. A `.pem` file
-  downloads. This is `GITHUB_APP_PRIVATE_KEY`. **Save it in your password
+  downloads. This is `GITH_APP_PRIVATE_KEY`. **Save it in your password
   manager.** Never paste it into a chat message.
 
 ## Install on the file repository
@@ -29,7 +29,7 @@ On the App's **General** page:
 1. On the App page, open **Install App**.
 2. Choose **Only select repositories** → `personal-files`.
 3. After installing, the browser URL ends with `installations/<id>` — that
-   number is `GITHUB_INSTALLATION_ID`.
+   number is `GITH_INSTALLATION_ID`.
 
 Alternatively:
 
@@ -45,14 +45,14 @@ Settings → Secrets and variables → Actions → New repository secret:
 
 | Secret | Value |
 |---|---|
-| `GITHUB_APP_ID` | the App ID |
-| `GITHUB_INSTALLATION_ID` | the installation ID |
-| `GITHUB_APP_PRIVATE_KEY` | the full PEM (including `-----BEGIN/END-----`) |
+| `GITH_APP_ID` | the App ID |
+| `GITH_INSTALLATION_ID` | the installation ID |
+| `GITH_APP_PRIVATE_KEY` | the full PEM (including `-----BEGIN/END-----`) |
 
 These are consumed by `Deploy Worker` and pushed to the Worker as secrets.
 
 ## Rotating the private key
 
 1. Generate a new private key on the App page.
-2. Update the `GITHUB_APP_PRIVATE_KEY` secret.
+2. Update the `GITH_APP_PRIVATE_KEY` secret.
 3. Re-run the `Deploy Worker` workflow (Actions → Deploy Worker → Run workflow).
