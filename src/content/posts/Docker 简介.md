@@ -1,6 +1,6 @@
 ---
-title: "Docker 简洁"
-description: "关于Docker 的一些介绍和用法"
+title: "Docker 简介"
+description: "Docker 是一个开源的应用容器引擎，让开发者可以打包应用及其依赖到一个可移植的容器中，然后发布到任何流行的 Linux 或 Windows 机器上。容器使用沙箱机制，相互隔离且开销极低。"
 pubDatetime: 2026-12-25T14:00:00+08:00
 tags: ["技术", "随笔"]
 ---  
