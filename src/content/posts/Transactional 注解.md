@@ -2,7 +2,7 @@
 title: "Transactional 注解"
 description: "@Transactional 是 Spring 框架中声明式事务管理的核心注解。它的作用可以用一句话概括：让你只需要通过一个注解，就能让一个方法或类中的所有数据"
 pubDatetime: 2026-12-25T00:00:00+08:00
-tags: ["技术"]
+tags: ["技术", "Java", "Spring", "事务"]
 ---
 
 # Transactional 注解

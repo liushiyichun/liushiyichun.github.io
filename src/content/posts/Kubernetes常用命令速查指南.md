@@ -2,7 +2,7 @@
 title: "Kubernetes常用命令速查指南"
 description: "在开始讲命令之前，先简单过一下K8s的核心资源类型："
 pubDatetime: 2026-12-25T00:00:00+08:00
-tags: ["技术"]
+tags: ["技术", "容器编排", "Kubernetes", "命令"]
 ---
 
 # Kubernetes常用命令速查指南

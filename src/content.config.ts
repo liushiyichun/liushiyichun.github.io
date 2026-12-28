@@ -14,6 +14,9 @@ const posts = defineCollection({
       modDatetime: z.date().optional().nullable(),
       title: z.string(),
       featured: z.boolean().optional(),
+      // Optional pinning weight: posts with a smaller `order` sort first.
+      // Posts without `order` sort after all ordered posts (by date).
+      order: z.number().optional(),
       draft: z.boolean().optional(),
       tags: z.array(z.string()).default(["others"]),
       ogImage: image().or(z.string()).optional(),

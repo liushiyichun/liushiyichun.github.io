@@ -2,7 +2,7 @@
 title: "Windows 10 基于 Aider 终端使用 Gemini 模型开发指南"
 description: "本指南旨在帮助开发者彻底摆脱重型 IDE AI 插件的卡顿与高延迟，通过轻量高效的终端 Agent（智能体）模式，实现“终端负责大模型交互与文件自动修改，IDE"
 pubDatetime: 2026-12-25T00:00:00+08:00
-tags: ["技术"]
+tags: ["技术", "AI", "开发工具", "Gemini"]
 ---
 
 # Windows 10 基于 Aider 终端使用 Gemini 模型开发指南

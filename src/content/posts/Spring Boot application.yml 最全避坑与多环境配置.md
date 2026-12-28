@@ -2,7 +2,7 @@
 title: "Spring Boot application.yml 最全避坑与多环境配置"
 description: "在Spring Boot项目开发中，application.yml作为核心配置文件，承载着项目所有关键配置——小到服务器端口、日志级别，大到数据库连接、第三方服"
 pubDatetime: 2026-12-25T00:00:00+08:00
-tags: ["技术"]
+tags: ["技术", "Java", "Spring Boot", "配置"]
 ---
 
 ## Spring Boot application.yml 最全避坑与多环境配置

@@ -2,7 +2,7 @@
 title: "🛠️ 技术备忘：Windows 10 + Python 3.14 环境下 LangChain 踩坑与规避指南"
 description: "- 根本原因： 你的 workstation 使用的是最新的 Python 3.14 环境。而旧版的 LangChain 分支在 requirements.tx"
 pubDatetime: 2026-12-25T00:00:00+08:00
-tags: ["技术"]
+tags: ["技术", "AI", "LangChain"]
 ---
 
 ## 🛠️ 技术备忘：Windows 10 + Python 3.14 环境下 LangChain 踩坑与规避指南

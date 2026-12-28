@@ -2,7 +2,7 @@
 title: "Kubernetes Pod 概念详解"
 description: "Pod 是 Kubernetes 中最小的部署单元，是容器的集合。它是 Kubernetes 集群中运行的、可部署的最小单元。"
 pubDatetime: 2026-12-25T00:00:00+08:00
-tags: ["技术"]
+tags: ["技术", "容器编排", "Kubernetes"]
 ---
 
 ## Kubernetes Pod 概念详解

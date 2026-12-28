@@ -2,7 +2,7 @@
 title: "在 windows 系统使用 docker 部署 MySQL5.6"
 description: "在 CMD 或 PowerShell 都可以执行（两者通用）："
 pubDatetime: 2026-12-25T00:00:00+08:00
-tags: ["技术"]
+tags: ["技术", "数据库", "MySQL", "Docker"]
 ---
 
 # 在 windows 系统使用 docker 部署 MySQL5.6
